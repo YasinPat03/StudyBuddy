@@ -1,0 +1,3 @@
+const o=()=>{const e=Array.from(document.querySelectorAll(".textLayer"));return e.length?e.map(t=>Array.from(t.querySelectorAll("span")).map(r=>r.textContent??"").join(" ")).join(`
+`):""},c=()=>(document.querySelector("article")||document.querySelector("main")||document.querySelector('[role="main"]')||document.body)?.innerText??"",u=()=>document.contentType==="application/pdf"||document.querySelector(".textLayer")||document.querySelector("#viewer")?"pdf":"page",a=()=>{const e=u(),t=e==="pdf"?o():c();return{source:e,title:document.title??"",url:window.location.href,text:t}};chrome.runtime.onMessage.addListener((e,t,r)=>{if(e?.type!=="EXTRACT_CONTEXT")return!1;const n={type:"CONTEXT_RESULT",context:a()};return r(n),!0});
+//# sourceMappingURL=content.js.map
